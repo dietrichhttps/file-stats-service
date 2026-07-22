@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Скачанные файлы</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header class="top">
+    <strong>File Stats</strong>
+    <nav>
+      <a href="/">Скачивание</a>
+      <a href="/files" aria-current="page">Файлы и расчёты</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>Скачанные файлы</h1>
+    <p class="muted">Сортировка по времени скачивания (новые сверху). Время — НСК.</p>
+
+    <div class="toolbar">
+      <label class="check">
+        <input type="checkbox" id="select-page" />
+        Все на странице
+      </label>
+      <label class="check">
+        <input type="checkbox" id="select-all" />
+        Вообще все
+      </label>
+      <button id="calc-btn" type="button">Произвести расчёты</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Имя файла</th>
+            <th>Время скачивания (НСК)</th>
+          </tr>
+        </thead>
+        <tbody id="files-body">
+          <tr><td colspan="3">Загрузка…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pager" id="pager"></div>
+
+    <section class="panel hidden" id="stats-panel">
+      <h2>Результаты расчётов</h2>
+      <p id="stats-summary" class="muted"></p>
+      <h3>Общая статистика</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="total-head"></tr>
+          </thead>
+          <tbody>
+            <tr id="total-row"></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>По файлам</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Файл</th>
+              <th>0</th><th>1</th><th>2</th><th>3</th><th>4</th>
+              <th>5</th><th>6</th><th>7</th><th>8</th><th>9</th>
+            </tr>
+          </thead>
+          <tbody id="per-file-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.PAGE_SIZE = {{ page_size }};
+  </script>
+  <script src="/static/app.js"></script>
+  <script>
+    initFilesPage();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      CANDIDATE_ID: ${CANDIDATE_ID:-candidate-local-001}
+      EXTERNAL_API_BASE: ${EXTERNAL_API_BASE:-http://91.199.149.128:18001}
+      REQUEST_PAUSE_SECONDS: ${REQUEST_PAUSE_SECONDS:-1.5}
+      TZ: Asia/Novosibirsk
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
